@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>LyricForge - AI Lyrics Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background: #00c6ff;
+    background: linear-gradient(to right, #0072ff, #00c6ff);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+#output {
+    margin-top: 20px;
+    white-space: pre-line;
+    text-align: left;
+    font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🎵 LyricForge</h1>
+<p>Create emotional lyrics from your thoughts</p>
+
+<select id="mood">
+<option value="love">Love ❤️</option>
+<option value="sad">Sadness 💔</option>
+<option value="hope">Hope ✨</option>
+<option value="anger">Anger 🔥</option>
+<option value="dream">Dream 🌙</option>
+</select>
+
+<textarea id="thoughts" placeholder="Write your feelings or situation..."></textarea>
+
+<button onclick="generateLyrics()">Generate Song</button>
+
+<div id="output"></div>
+</div>
+
+<script>
+function generateLyrics() {
+    var mood = document.getElementById("mood").value;
+    var thoughts = document.getElementById("thoughts").value;
+
+    if (thoughts.trim() === "") {
+        alert("Please write your feelings first!");
+        return;
+    }
+
+    var lines = [
+        "Verse 1:",
+        thoughts + " echoes in my mind,",
+        "Every word cuts deep inside.",
+        "",
+        "Chorus:",
+        "This is " + mood + " in every sound,",
+        "My heart beats loud, it shakes the ground.",
+        mood + " runs through my veins tonight,",
+        "Turning darkness into light.",
+        "",
+        "Verse 2:",
+        "Every memory starts to sing,",
+        "From the pain new hope will spring.",
+        "",
+        "Outro:",
+        "This is my story, this is my song,",
+        "Through every weakness I grow strong."
+    ];
+
+    document.getElementById("output").innerText = lines.join("\n");
+}
+</script>
+
+</body>
+</html>
